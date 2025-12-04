@@ -1,0 +1,38 @@
+export default {
+  dark: {
+    dark: true,
+    colors: {
+      "header-color": "rgb(37, 37, 39)",
+      "text-color": "#bfbfbf",
+      paper: "#1c1c1c",
+      background: "#0A0A0A",
+      surface: "#111b27",
+      primary: "#bfbfbf",
+      secondary: "#829099",
+      accent: "#82B1FF",
+      error: "#FF5252",
+      info: "#2196F3",
+      success: "#4CAF50",
+      warning: "#FFC107",
+      elevated: "#303032",
+    },
+  },
+  light: {
+    dark: false,
+    colors: {
+      "header-color": "#e0f2ff",
+      "text-color": "#212529",
+      paper: "#fff",
+      background: "#f2f2f3",
+      surface: "#f2f5f8",
+      primary: "#2196f3",
+      secondary: "#a0b9c8",
+      accent: "#048ba8",
+      error: "#E53935",
+      info: "#2196F3",
+      success: "#06d6a0",
+      warning: "#ffd166",
+      elevated: "#fff",
+    },
+  },
+};
