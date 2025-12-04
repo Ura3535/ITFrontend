@@ -11,7 +11,7 @@ import FilePreviewModal from "@/components/FileExplorer/FilePreviewModal.vue";
 const router = useRouter();
 const route = useRoute();
 const { fetchData } = useApi();
-const API_BASE_URL = "http://localhost:5205/api";
+const API_BASE_URL = "https://talkable-unthrifty-temple.ngrok-free.dev/api";
 
 const currentParentId = ref(null);
 const currentDirName = ref("Мої файли");
@@ -173,7 +173,10 @@ const openPreview = async (file) => {
     try {
       const token = localStorage.getItem("authToken");
       const res = await fetch(`${API_BASE_URL}/File/download/${file.id}`, {
-        headers: { Authorization: `Bearer ${token}` },
+        headers: {
+          Authorization: `Bearer ${token}`,
+          "ngrok-skip-browser-warning": "true",
+        },
       });
       if (!res.ok) throw new Error("Failed");
       const blob = await res.blob();
@@ -303,7 +306,10 @@ const download = async (file) => {
   try {
     const token = localStorage.getItem("authToken");
     const res = await fetch(`${API_BASE_URL}/File/download/${file.id}`, {
-      headers: { Authorization: `Bearer ${token}` },
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "ngrok-skip-browser-warning": "true",
+      },
     });
     if (!res.ok) throw new Error("404");
     const blob = await res.blob();

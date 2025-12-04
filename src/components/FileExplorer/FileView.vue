@@ -90,7 +90,7 @@ const onDragStart = (event, file) => {
 
   if (itemsToDrag.length === 1 && itemsToDrag[0].type === "file") {
     const f = itemsToDrag[0];
-    const downloadUrl = `${window.location.protocol}//${window.location.hostname}:5205/api/File/download/${f.id}`;
+    const downloadUrl = `https://talkable-unthrifty-temple.ngrok-free.dev/api/File/download/${f.id}`;
     event.dataTransfer.setData(
       "DownloadURL",
       `application/octet-stream:${f.name}:${downloadUrl}`
